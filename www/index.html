@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18a66a">
+  <meta name="description" content="Learn languages step by step with LearnMate.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>LearnMate</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><img src="assets/icon.svg" alt="LearnMate"><span>LearnMate</span></div>
+      <div class="stats"><span>🔥 <b id="streak">0</b></span><span>⚡ <b id="xp">0</b> XP</span><span>❤️ <b id="hearts">5</b></span></div>
+    </header>
+    <main id="app">
+      <section class="hero">
+        <div><p class="eyebrow">YOUR DAILY LANGUAGE ADVENTURE</p><h1>Small steps.<br><em>Big progress.</em></h1><p class="muted">Choose a language and start learning today.</p></div>
+        <img class="hero-mark" src="assets/icon.svg" alt="">
+      </section>
+      <nav class="tabs" aria-label="Main navigation">
+        <button class="tab active" data-page="learn">Learn</button>
+        <button class="tab" data-page="tutor">AI Tutor</button>
+        <button class="tab" data-page="progress">Progress</button>
+        <button class="tab" data-page="settings">Settings</button>
+      </nav>
+      <section id="page-learn" class="page active">
+        <div class="section-head"><div><p class="eyebrow">YOUR LEARNING PATH</p><h2>Choose your course</h2></div><span class="pill">Beginner</span></div>
+        <div id="courses" class="course-grid"></div>
+        <div class="panel daily"><div><p class="eyebrow">DAILY GOAL</p><h3 id="goal-title">Earn 20 XP today</h3><p class="muted">Complete a short lesson to keep your streak alive.</p></div><div class="goal-ring"><b id="goal-progress">0%</b></div></div>
+      </section>
+      <section id="page-lesson" class="page">
+        <button class="back" id="back-courses">← All courses</button>
+        <div class="lesson-head"><span class="pill" id="lesson-course">English</span><span class="muted" id="lesson-count">Lesson 1</span></div>
+        <h2 id="lesson-title">First words</h2>
+        <p class="muted" id="lesson-instruction">Choose the correct meaning.</p>
+        <div id="lesson-card" class="lesson-card"></div>
+        <div class="lesson-footer"><span id="lesson-feedback" class="muted">Select an answer</span><button class="primary" id="check-answer" disabled>Check answer</button></div>
+      </section>
+      <section id="page-tutor" class="page">
+        <div class="section-head"><div><p class="eyebrow">YOUR PERSONAL LANGUAGE COACH</p><h2>AI Tutor</h2></div><span class="pill">Beta</span></div>
+        <div class="panel tutor-intro"><div class="bot">✦</div><div><b>Practice without fear.</b><p class="muted">Ask grammar questions, translate phrases, or practise a conversation. Connect your free-tier AI endpoint in Settings.</p></div></div>
+        <div id="chat" class="chat"><div class="bubble bot-msg">Hello! I’m your LearnMate tutor. Choose a course, then ask me something to practise. 👋</div></div>
+        <form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Ask your tutor..." maxlength="1000" autocomplete="off"><button class="primary" type="submit">Send</button></form>
+        <p id="ai-status" class="tiny muted">AI endpoint not configured. Demo tutor tips are available.</p>
+      </section>
+      <section id="page-progress" class="page">
+        <p class="eyebrow">YOUR JOURNEY</p><h2>Your progress</h2>
+        <div class="metric-grid"><div class="panel metric"><b id="metric-xp">0</b><span>Total XP</span></div><div class="panel metric"><b id="metric-lessons">0</b><span>Lessons</span></div><div class="panel metric"><b id="metric-streak">0</b><span>Day streak</span></div></div>
+        <div class="panel"><h3>Learning activity</h3><p class="muted">Your progress is saved on this device. No account required.</p><div class="progress-track"><span id="progress-fill"></span></div><b id="progress-label">0 XP earned</b></div>
+        <button class="secondary" id="reset-progress">Reset local progress</button>
+      </section>
+      <section id="page-settings" class="page">
+        <p class="eyebrow">PERSONALISE YOUR EXPERIENCE</p><h2>Settings</h2>
+        <div class="panel setting"><label for="native-language">I speak</label><select id="native-language"><option value="Bangla">বাংলা (Bangla)</option><option value="English">English</option></select></div>
+        <div class="panel setting"><label for="ai-url">AI Tutor Worker URL</label><input id="ai-url" type="url" placeholder="https://your-worker.workers.dev/api/tutor"><small class="muted">Optional. Never paste your Gemini API key here.</small><button id="save-ai" class="secondary">Save AI endpoint</button></div>
+        <div class="panel setting"><label>About LearnMate</label><p class="muted">Version 1.0 · Learn • Practise • Grow</p></div>
+      </section>
+    </main>
+    <footer>Developed by <strong>Rakibul Islam</strong> <span>♥</span><small>Learn • Practise • Grow</small></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
